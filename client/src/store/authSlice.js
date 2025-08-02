@@ -45,6 +45,29 @@ export const fetchUserProfile = createAsyncThunk(
   }
 )
 
+// Action asynchrone pour mettre à jour le profil utilisateur
+export const updateUserProfile = createAsyncThunk(
+  'auth/updateProfile',
+  async (userData, { getState }) => {
+    const { token } = getState().auth
+    const response = await fetch('http://localhost:3001/api/v1/user/profile', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(userData),
+    })
+
+    if (!response.ok) {
+      throw new Error('Failed to update profile')
+    }
+
+    const data = await response.json()
+    return data.body
+  }
+)
+
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
@@ -86,6 +109,19 @@ const authSlice = createSlice({
           state.user = null
           localStorage.removeItem('token')
         }
+      })
+      .addCase(updateUserProfile.pending, (state) => {
+        state.status = 'loading'
+        state.error = null
+      })
+      .addCase(updateUserProfile.fulfilled, (state, action) => {
+        state.status = 'succeeded'
+        state.user = action.payload
+        state.error = null
+      })
+      .addCase(updateUserProfile.rejected, (state, action) => {
+        state.status = 'failed'
+        state.error = action.error.message
       })
   },
 })

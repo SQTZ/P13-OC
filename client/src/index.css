@@ -18,7 +18,8 @@ html {
   }
   
   .bg-dark {
-    background-color: #12002b;
+    background-color: #dee5ec;
+    padding: 10px 0;
   }
   
   .sr-only {
