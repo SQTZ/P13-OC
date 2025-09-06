@@ -35,7 +35,7 @@ function Navbar() {
                             style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                         >
                             <i className="fa fa-sign-out"></i>
-                            Sign Out
+                            Sign out
                         </button>
                     </div>
                 ) : (

@@ -51,10 +51,26 @@ html {
   .main-nav a.router-link-exact-active {
     color: #42b983;
   }
+
+  .main-nav-items {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
   
   .main-nav-item {
     text-decoration: none;
     margin-right: 0.5rem;
+    display:flex;
+    gap: 10px;
+    align-items: center;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  .main-nav-item i {
+    font-size: 25px;
   }
   
   .main-nav-item:hover {
